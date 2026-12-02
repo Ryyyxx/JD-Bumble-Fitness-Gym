@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Bumble Fitness Gym - Member Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        
+        /* Custom Glowing Card Utilities */
+        .glow-amber {
+            box-shadow: 0 0 25px -5px rgba(234, 179, 8, 0.25);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="h-full flex flex-col md:flex-row overflow-hidden bg-slate-950 text-slate-100">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mobile Header -->
+    <header class="md:hidden bg-slate-900 border-b border-slate-800 p-4 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-3">
+            <img src="jd-bumble-logo.jpg" alt="JD Bumble Fitness Gym logo" class="w-9 h-9 rounded-xl object-cover">
+            <div>
+                <h1 class="font-bold text-white text-sm font-display leading-tight">JD BUMBLE FITNESS GYM</h1>
+                <p class="text-[10px] text-amber-400 font-bold uppercase tracking-widest">Gymer Zone</p>
+            </div>
+        </div>
+        <button id="mobile-nav-toggle" class="p-2 text-slate-400 hover:text-white rounded-lg bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900/95 backdrop-blur-xl border-r border-slate-800/80 flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 md:static md:shrink-0">
+        <!-- Brand -->
+        <div class="h-20 flex-shrink-0 border-b border-slate-800/80 px-6 hidden md:flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="jd-bumble-logo.jpg" alt="JD Bumble Fitness Gym logo" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20">
+                <div>
+                    <h1 class="font-bold text-white text-base font-display leading-tight">JD BUMBLE FITNESS GYM</h1>
+                    <p class="text-xs text-amber-400 font-bold uppercase tracking-widest">Gymer Portal</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <a href="#" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-amber-500 text-slate-950">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                Dashboard
+            </a>
+            <a href="#" onclick="switchTab('packages')" id="nav-packages" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/80 hover:text-white">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+                Plans & Upgrade
+            </a>
+            <a href="#" onclick="switchTab('payments')" id="nav-payments" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/80 hover:text-white">
+                <i data-lucide="receipt" class="w-5 h-5"></i>
+                My Purchase Requests
+            </a>
+            <a href="#" onclick="switchTab('history')" id="nav-history" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/80 hover:text-white">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                Attendance History
+            </a>
+        </nav>
+
+        <!-- Current Gymer Profile Footer -->
+        <div class="p-4 border-t border-slate-800/80 bg-slate-950/40">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 flex items-center justify-center font-bold text-sm shadow-md" id="current-gymer-avatar">
+                    AR
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-white truncate" id="current-gymer-name">Member</p>
+                    <p class="text-xs text-slate-400 truncate font-mono" id="current-gymer-id">Member profile</p>
+                </div>
+                <button onclick="logoutUser()" aria-label="Log out" class="text-slate-400 hover:text-red-400 transition-colors"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-950">
+        <!-- Top Banner Header -->
+        <header class="h-20 shrink-0 bg-slate-900/60 border-b border-slate-800/80 px-6 flex items-center justify-between">
+            <div>
+                <h2 id="page-title" class="text-xl font-bold font-display text-white tracking-wide">Welcome back!</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Let's crush today's fitness goal.</p>
+            </div>
+        </header>
+
+        <!-- Dynamic Body Scroll Area -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+            <!-- ================= DASHBOARD TAB ================= -->
+            <section id="tab-dashboard" class="tab-content space-y-6">
+                
+                <!-- Status Banner / Card -->
+                <div id="dashboard-status-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden transition-all glow-amber">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/20 text-emerald-400" id="gymer-status-badge">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Membership not connected
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold font-display text-white" id="gymer-package-name">No membership record</h3>
+                            <p class="text-xs text-slate-400 flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-amber-400"></i>
+                                Valid: <span id="gymer-start-date" class="text-slate-200">N/A</span> to <span id="gymer-exp-date" class="text-amber-400 font-semibold">N/A</span>
+                            </p>
+                        </div>
+
+                        <!-- Days Countdown Counter -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex items-center gap-5 shrink-0">
+                            <div class="text-center">
+                                <p class="text-3xl font-black font-display text-amber-400" id="gymer-days-left">0</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Days Remaining</p>
+                            </div>
+                            <div class="h-8 w-px bg-slate-800"></div>
+                            <div class="text-center">
+                                <p class="text-3xl font-black font-display text-emerald-400" id="gymer-total-checkins">0</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Workouts Logged</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick Actions Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="switchTab('packages')" class="bg-slate-900 hover:bg-slate-800/80 border border-slate-800 p-5 rounded-2xl flex items-center gap-4 text-left transition-all group">
+                        <div class="p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl group-hover:scale-110 transition-transform">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Upgrade or Renew</p>
+                            <p class="text-xs text-slate-400">Explore fitness packages</p>
+                        </div>
+                    </button>
+
+                </div>
+
+                <!-- Recent Attendance & Billing Overview -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Check-ins -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-white text-base font-display flex items-center gap-2">
+                                <i data-lucide="history" class="w-4 h-4 text-amber-400"></i> Recent Check-ins
+                            </h4>
+                            <button onclick="switchTab('history')" class="text-xs font-semibold text-amber-400 hover:underline">View All</button>
+                        </div>
+                        <div id="dash-recent-attendance" class="space-y-3">
+                            <!-- JS Populated -->
+                        </div>
+                    </div>
+
+                    <!-- Payment Summary -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-white text-base font-display flex items-center gap-2">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i> Purchase Requests
+                            </h4>
+                            <button onclick="switchTab('payments')" class="text-xs font-semibold text-amber-400 hover:underline">View Requests</button>
+                        </div>
+                        <div id="dash-payment-summary" class="space-y-3">
+                            <!-- JS Populated -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= PACKAGES & UPGRADE TAB ================= -->
+            <section id="tab-packages" class="tab-content hidden space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white font-display">Fitness Packages</h3>
+                    <p class="text-xs text-slate-400">Submit a cash purchase request. Staff will verify payment before activating your membership.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="packages-browse-grid">
+                    <!-- Dynamic Package Cards -->
+                </div>
+            </section>
+
+            <!-- ================= MY PAYMENTS & INVOICES TAB ================= -->
+            <section id="tab-payments" class="tab-content hidden space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white font-display">Membership Purchase Requests</h3>
+                        <p class="text-xs text-slate-400">Cash requests remain pending until gym staff verify payment.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-800/60 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="px-6 py-3.5">Request ID</th>
+                                    <th class="px-6 py-3.5">Package</th>
+                                    <th class="px-6 py-3.5">Submitted</th>
+                                    <th class="px-6 py-3.5">Total</th>
+                                    <th class="px-6 py-3.5">Payment</th>
+                                    <th class="px-6 py-3.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gymer-payments-tbody" class="divide-y divide-slate-800">
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <h3 class="text-lg font-bold text-white font-display">Recorded Payments</h3>
+                    <p class="text-xs text-slate-400">Payments recorded by gym staff appear here.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-800/60 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="px-6 py-3.5">Payment ID</th>
+                                    <th class="px-6 py-3.5">Membership</th>
+                                    <th class="px-6 py-3.5">Date</th>
+                                    <th class="px-6 py-3.5">Amount</th>
+                                    <th class="px-6 py-3.5">Method</th>
+                                    <th class="px-6 py-3.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gymer-payment-history-tbody" class="divide-y divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ATTENDANCE HISTORY TAB ================= -->
+            <section id="tab-history" class="tab-content hidden space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white font-display">Workout & Attendance History</h3>
+                    <p class="text-xs text-slate-400">All recorded check-ins linked to your Member ID.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-800/60 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="px-6 py-3.5">Attendance ID</th>
+                                    <th class="px-6 py-3.5">Check-In Date</th>
+                                    <th class="px-6 py-3.5">Time In</th>
+                                    <th class="px-6 py-3.5 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gymer-attendance-tbody" class="divide-y divide-slate-800">
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+
+    <!-- Package Checkout & Payment Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-start sm:items-center justify-center overflow-y-auto hidden p-4">
+        <div class="my-auto bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-bold text-white text-base font-display flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i> Submit Purchase Request
+                </h3>
+                <button onclick="closeModal('checkout-modal')" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handlePackagePaymentSubmit(event)" class="p-5 space-y-4">
+                <input type="hidden" id="checkout-package-id">
+                
+                <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Selected Package</span>
+                    <p class="text-lg font-extrabold font-display text-white" id="checkout-package-name">Select a package</p>
+                    <p class="text-2xl font-black font-display text-amber-400 mt-1" id="checkout-package-price">₱850.00</p>
+                    <p id="checkout-trainer-fee" class="text-xs text-slate-400 hidden">Trainer Fee: ₱750.00</p>
+                    <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase text-slate-400">Cash Due at Gym</span>
+                        <span id="checkout-total-price" class="text-lg font-black text-emerald-400">₱850.00</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Gym Trainer <span class="text-slate-500">(Optional)</span></label>
+                    <select id="checkout-trainer" onchange="updateCheckoutTotal()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="">No Trainer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <p class="block text-xs font-semibold uppercase text-slate-400 mb-1">Payment Method</p>
+                    <p class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white">Cash at the gym</p>
+                </div>
+
+                <p class="text-xs text-slate-400">Submitting creates a pending request. It does not charge you or activate a membership. Staff will confirm it after receiving cash.</p>
+
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('checkout-modal')" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
+                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md">
+                        Submit Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT APP LOGIC ================= -->
+    <script>
+        let db = {
+            Membership_Package: [],
+            Membership_Trainer: [],
+            Purchase_Requests: [],
+            Membership: [],
+            Payments: [],
+            Attendance: []
+        };
+
+        let currentGymerId = null;
+        let currentMember = null;
+
+        function escapeMemberHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function getMemberTodayString() {
+            const date = new Date();
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        }
+
+        async function logoutUser() {
+            sessionStorage.removeItem('currentSession');
+            sessionStorage.removeItem('loggedInMemberId');
+            localStorage.removeItem('currentSession');
+            localStorage.removeItem('loggedInMemberId');
+            window.location.href = 'index.html';
+        }
+
+        window.onload = async function() {
+            lucide.createIcons();
+            setupMobileNav();
+
+            const storedSession = JSON.parse(
+                sessionStorage.getItem('currentSession') ||
+                localStorage.getItem('currentSession') ||
+                'null'
+            );
+            if (!storedSession || storedSession.role !== 'member') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentMember = {
+                userId: storedSession.userId,
+                email: storedSession.email,
+                memberNumber: 'Local',
+                name: storedSession.name || storedSession.email
+            };
+            currentGymerId = storedSession.userId;
+            const trainerSelect = document.getElementById('checkout-trainer');
+            db.Membership_Trainer.forEach(trainer => {
+                const option = document.createElement('option');
+                option.value = String(trainer.trainer_id);
+                option.textContent = `${trainer.trainer_name} (+₱${Number(trainer.fee).toFixed(2)})`;
+                trainerSelect.appendChild(option);
+            });
+            loadGymerPortal();
+        };
+
+        function setupMobileNav() {
+            document.getElementById('mobile-nav-toggle').onclick = () => {
+                document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            };
+        }
+
+        function switchCurrentMember(memberId) {
+            if (memberId !== currentGymerId) {
+                showToast('Access denied: you can only view your own member information.');
+                return;
+            }
+            loadGymerPortal();
+        }
+
+        function loadGymerPortal() {
+            if (!currentMember) return;
+
+            const memberName = currentMember.name;
+            document.getElementById('current-gymer-name').innerText = memberName;
+            document.getElementById('current-gymer-id').innerText = `Member #${currentMember.memberNumber}`;
+            document.getElementById('current-gymer-avatar').innerText = memberName
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(part => part.charAt(0).toUpperCase())
+                .join('') || 'GY';
+            document.getElementById('page-title').innerText = `Welcome, ${memberName}!`;
+            const badge = document.getElementById('gymer-status-badge');
+            const today = getMemberTodayString();
+            const activeMembership = db.Membership.find((membership) =>
+                membership.membership_status === 'Active' && membership.expiration_date >= today
+            );
+            const latestMembership = activeMembership || db.Membership[0];
+            if (latestMembership) {
+                document.getElementById('gymer-package-name').innerText = latestMembership.package_name;
+                document.getElementById('gymer-start-date').innerText = latestMembership.start_date;
+                document.getElementById('gymer-exp-date').innerText = latestMembership.expiration_date;
+                const end = Date.parse(`${latestMembership.expiration_date}T00:00:00Z`);
+                const todayStart = Date.parse(`${today}T00:00:00Z`);
+                const daysRemaining = Math.max(0, Math.ceil((end - todayStart) / 86400000));
+                document.getElementById('gymer-days-left').innerText = activeMembership ? String(daysRemaining) : '0';
+                if (activeMembership) {
+                    badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
+                    badge.textContent = 'Active membership';
+                } else {
+                    badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-500/10 border border-slate-500/20 text-slate-400';
+                    badge.textContent = latestMembership.membership_status === 'Pending' ? 'Pending activation' : 'Membership expired or cancelled';
+                }
+            } else {
+                document.getElementById('gymer-package-name').innerText = 'No active membership';
+                document.getElementById('gymer-start-date').innerText = 'N/A';
+                document.getElementById('gymer-exp-date').innerText = 'N/A';
+                document.getElementById('gymer-days-left').innerText = '0';
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-500/10 border border-slate-500/20 text-slate-400';
+                badge.textContent = db.Purchase_Requests.some(request => request.status === 'pending')
+                    ? 'Pending cash verification'
+                    : 'No active membership';
+            }
+
+            document.getElementById('gymer-total-checkins').innerText = String(db.Attendance.length);
+            const recentAttendance = db.Attendance.slice(0, 3);
+            document.getElementById('dash-recent-attendance').innerHTML = recentAttendance.length
+                ? recentAttendance.map(entry => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-xs font-medium text-white">${entry.attendance_date}</span>
+                        <span class="text-xs font-mono text-amber-400">${entry.time_in}</span>
+                    </div>
+                `).join('')
+                : '<p class="text-xs text-slate-500 italic py-2">No attendance records yet.</p>';
+            renderPurchaseRequestSummary();
+
+            renderPackagesBrowse();
+            renderPurchaseRequestsTable();
+            renderGymerAttendanceTable();
+            renderMemberPaymentHistory();
+
+            lucide.createIcons();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('bg-amber-500', 'text-slate-950', 'font-semibold');
+                el.classList.add('text-slate-400', 'hover:bg-slate-800/80', 'hover:text-white');
+            });
+
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-400', 'hover:bg-slate-800/80', 'hover:text-white');
+                activeNav.classList.add('bg-amber-500', 'text-slate-950', 'font-semibold');
+            }
+
+            // Mobile sidebar auto-close
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+
+            setTimeout(() => lucide.createIcons(), 50);
+        }
+
+        // --- BROWSE PACKAGES & BUY ---
+        function renderPackagesBrowse() {
+            const grid = document.getElementById('packages-browse-grid');
+            if (db.Membership_Package.length === 0) {
+                grid.innerHTML = '<p class="text-sm text-slate-400">No membership packages are currently available.</p>';
+                return;
+            }
+
+            grid.innerHTML = db.Membership_Package.map(pkg => `
+                <div data-package-card class="package-card bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/40 transition-all shadow-xl relative overflow-hidden">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                ${escapeMemberHtml(pkg.duration_days)} Days Plan
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">PKG #${escapeMemberHtml(pkg.package_id)}</span>
+                        </div>
+                        <h4 class="text-xl font-bold font-display text-white mb-2">${escapeMemberHtml(pkg.package_name)}</h4>
+                        <div class="my-4 flex items-baseline gap-1">
+                            <span class="text-3xl font-black font-display text-amber-400">₱${parseFloat(pkg.price).toFixed(2)}</span>
+                            <span class="text-xs text-slate-400">/ period</span>
+                        </div>
+                    </div>
+                    <button onclick="openCheckoutModal(${pkg.package_id})" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all shadow-md">
+                        Request Package
+                    </button>
+                </div>
+            `).join('');
+            initPackageCardSelection();
+            lucide.createIcons();
+        }
+
+        function initPackageCardSelection() {
+            document.querySelectorAll('[data-package-card]').forEach(card => {
+                const selectCard = () => {
+                    card.parentElement.querySelectorAll('[data-package-card]').forEach(otherCard => {
+                        otherCard.classList.remove('is-selected');
+                    });
+                    card.classList.add('is-selected');
+                };
+
+                card.addEventListener('click', selectCard);
+            });
+        }
+
+        function openCheckoutModal(pkgId) {
+            if (!currentMember) {
+                showToast('Please sign in before submitting a purchase request.');
+                return;
+            }
+
+            const pkg = db.Membership_Package.find(p => p.package_id == pkgId);
+            if (!pkg) return;
+
+            document.getElementById('checkout-package-id').value = pkg.package_id;
+            document.getElementById('checkout-package-name').innerText = pkg.package_name;
+            document.getElementById('checkout-package-price').innerText = `₱${parseFloat(pkg.price).toFixed(2)}`;
+            document.getElementById('checkout-trainer').value = '';
+            updateCheckoutTotal();
+            openModal('checkout-modal');
+        }
+
+        function updateCheckoutTotal() {
+            const pkgId = parseInt(document.getElementById('checkout-package-id').value);
+            const pkg = db.Membership_Package.find(p => p.package_id == pkgId);
+            if (!pkg) return;
+
+            const trainerSelect = document.getElementById('checkout-trainer');
+            const trainer = db.Membership_Trainer.find(item => item.trainer_id === Number(trainerSelect.value));
+            const trainerFee = trainer ? Number(trainer.fee) : 0;
+            const total = parseFloat(pkg.price) + trainerFee;
+
+            document.getElementById('checkout-package-price').innerText = `₱${parseFloat(pkg.price).toFixed(2)}`;
+            document.getElementById('checkout-total-price').innerText = `₱${total.toFixed(2)}`;
+
+            const trainerFeeLabel = document.getElementById('checkout-trainer-fee');
+            trainerFeeLabel.classList.toggle('hidden', trainerFee === 0);
+        }
+
+        async function handlePackagePaymentSubmit(e) {
+            e.preventDefault();
+            if (!currentMember) {
+                showToast('Please sign in before submitting a purchase request.');
+                return;
+            }
+
+            const pkgId = parseInt(document.getElementById('checkout-package-id').value);
+            const trainerValue = document.getElementById('checkout-trainer').value;
+            const trainerId = trainerValue ? Number(trainerValue) : null;
+            const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            try {
+                const pkg = db.Membership_Package.find(item => item.package_id == pkgId);
+                const trainer = db.Membership_Trainer.find(item => item.trainer_id === trainerId);
+                if (!pkg) {
+                    showToast('The selected package is no longer available.');
+                    return;
+                }
+                const requestId = `LOCAL-${Date.now()}`;
+                db.Purchase_Requests.unshift({
+                    request_id: requestId,
+                    package_name: pkg.package_name,
+                    duration_days: pkg.duration_days,
+                    package_price: pkg.price,
+                    trainer_name: trainer?.trainer_name || 'No Trainer',
+                    trainer_fee: trainer?.fee || 0,
+                    total_amount: Number(pkg.price) + Number(trainer?.fee || 0),
+                    payment_method: 'Cash',
+                    status: 'pending',
+                    created_at: new Date().toISOString()
+                });
+                closeModal('checkout-modal');
+                renderPurchaseRequestSummary();
+                renderPurchaseRequestsTable();
+                showToast(`Request #${requestId.slice(0, 8).toUpperCase()} submitted. Pay cash at the gym; membership stays inactive until staff confirms it.`);
+            } catch (error) {
+                console.error('Membership purchase request failed:', error);
+                showToast('Could not confirm your request. Refresh your request history before trying again.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Request';
+            }
+        }
+
+        function purchaseRequestStatusLabel(status) {
+            if (status === 'confirmed') return 'Confirmed';
+            if (status === 'rejected') return 'Rejected';
+            return 'Pending cash payment';
+        }
+
+        function renderPurchaseRequestSummary() {
+            const container = document.getElementById('dash-payment-summary');
+            if (db.Purchase_Requests.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500 italic py-2">No purchase requests yet.</p>';
+                return;
+            }
+
+            container.innerHTML = db.Purchase_Requests.slice(0, 3).map(request => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div>
+                        <p class="text-xs font-bold text-white">${escapeMemberHtml(request.package_name)}</p>
+                        <p class="text-[10px] text-slate-400">${purchaseRequestStatusLabel(request.status)}</p>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-amber-400">₱${Number(request.total_amount).toFixed(2)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderPurchaseRequestsTable() {
+            const tbody = document.getElementById('gymer-payments-tbody');
+            if (db.Purchase_Requests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-500 text-xs">No purchase requests found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = db.Purchase_Requests.map(request => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono font-bold text-amber-400">#${escapeMemberHtml(request.request_id.slice(0, 8).toUpperCase())}</td>
+                    <td class="px-6 py-4 text-xs text-white">${escapeMemberHtml(request.package_name)}${request.trainer_name ? `<span class="block text-[10px] text-slate-400">Trainer: ${escapeMemberHtml(request.trainer_name)}</span>` : ''}</td>
+                    <td class="px-6 py-4 text-xs text-slate-300">${escapeMemberHtml(new Date(request.created_at).toLocaleString())}</td>
+                    <td class="px-6 py-4 font-extrabold text-white">₱${Number(request.total_amount).toFixed(2)}</td>
+                    <td class="px-6 py-4 text-xs text-slate-400">${escapeMemberHtml(request.payment_method)} at gym</td>
+                    <td class="px-6 py-4 text-xs font-bold ${request.status === 'confirmed' ? 'text-emerald-400' : request.status === 'rejected' ? 'text-red-400' : 'text-amber-400'}">${purchaseRequestStatusLabel(request.status)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderGymerAttendanceTable() {
+            const tbody = document.getElementById('gymer-attendance-tbody');
+            const myLogs = db.Attendance.filter(a => a.member_id === currentGymerId);
+
+            if (myLogs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-slate-500 text-xs">No check-in history found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = myLogs.map(a => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono text-amber-400 font-bold">#${a.attendance_id}</td>
+                    <td class="px-6 py-4 text-xs font-medium text-white">${a.attendance_date}</td>
+                    <td class="px-6 py-4 font-mono text-xs text-amber-400 font-bold">${a.time_in}</td>
+                    <td class="px-6 py-4 text-right">
+                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400">VERIFIED</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMemberPaymentHistory() {
+            const tbody = document.getElementById('gymer-payment-history-tbody');
+            if (db.Payments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-500 text-xs">No payments recorded.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = db.Payments.map(payment => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="px-6 py-4 font-mono font-bold text-amber-400">#${payment.payment_id}</td>
+                    <td class="px-6 py-4 text-xs text-white">Membership #${payment.membership_id}</td>
+                    <td class="px-6 py-4 text-xs text-slate-300">${payment.payment_date}</td>
+                    <td class="px-6 py-4 font-extrabold text-white">₱${Number(payment.amount).toFixed(2)}</td>
+                    <td class="px-6 py-4 text-xs text-slate-400">${payment.payment_method}</td>
+                    <td class="px-6 py-4 text-xs font-bold ${payment.payment_status === 'Paid' ? 'text-emerald-400' : payment.payment_status === 'Refunded' ? 'text-red-400' : 'text-amber-400'}">${payment.payment_status}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- GENERAL HELPERS ---
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `bg-amber-500 text-slate-950 font-bold px-4 py-3 rounded-xl shadow-2xl text-xs flex items-center gap-2 transition-all duration-300 pointer-events-auto`;
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> ${message}`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+    <script type="module" src="theme.js"></script>
+</body>
+</html>

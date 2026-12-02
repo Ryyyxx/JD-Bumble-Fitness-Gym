@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+body { font-family: 'Inter', system-ui, sans-serif; }
+.font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+.glow-amber { box-shadow: 0 0 40px -8px rgba(234, 179, 8, 0.35); }
+.glow-emerald { box-shadow: 0 0 40px -8px rgba(16, 185, 129, 0.25); }
+
+.hero-grid-bg {
+    background-image:
+        linear-gradient(rgba(234, 179, 8, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234, 179, 8, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.text-gradient-amber {
+    background: linear-gradient(135deg, #facc15 0%, #eab308 40%, #ca8a04 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.marquee-track { animation: marquee 28s linear infinite; }
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+.animate-pulse-slow { animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+.package-card {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.package-card:hover,
+.package-card.is-selected {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 12px 30px rgba(245, 158, 11, 0.12);
+}
+
+/* Active navigation page */
+.nav-link.active-nav-link {
+    background: #eab308 !important;
+    color: #020617 !important;
+    font-weight: 700 !important;
+}
+
+.mobile-link.active-mobile-link {
+    background: rgba(234, 179, 8, 0.12) !important;
+    color: #facc15 !important;
+    font-weight: 700 !important;
+}

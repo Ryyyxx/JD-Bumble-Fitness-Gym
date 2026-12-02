@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100 scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Bumble Fitness Gym — Train Hard. Live Strong.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fffbe1', 100: '#fff3b8', 400: '#facc15', 500: '#eab308', 600: '#ca8a04', 700: '#a16207' },
+                        dark: { 800: '#1e293b', 850: '#172033', 900: '#0f172a', 950: '#020617' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full bg-slate-950 text-slate-100 antialiased overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="jd-bumble-logo.jpg" alt="JD Bumble Fitness Gym logo" class="w-11 h-11 rounded-xl object-cover shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform">
+                    <div class="leading-tight">
+                        <h1 class="font-bold text-white text-base font-display tracking-wide">JD BUMBLE FITNESS GYM</h1>
+                        <p class="text-[10px] text-amber-400 font-bold uppercase tracking-[0.22em]">Fitness Gym</p>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-slate-900/70 border border-slate-800/80 backdrop-blur-md">
+                    <a href="index.html" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all">Home</a>
+                    <a href="about.html" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all">About</a>
+                    <a href="trainers.html" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all">Trainers</a>
+                    <a href="pricing.html" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all">Pricing</a>
+                    <a href="contact.html" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="pricing.html" class="hidden sm:flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-full text-sm transition-all shadow-lg shadow-amber-500/20">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Join Now
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="lg:hidden hidden px-4 pb-4">
+            <div class="bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-2xl p-3 shadow-2xl space-y-1">
+                <a href="index.html" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"><i data-lucide="home" class="w-4 h-4 text-amber-400"></i> Home</a>
+                <a href="about.html" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"><i data-lucide="info" class="w-4 h-4 text-amber-400"></i> About</a>
+                <a href="trainers.html" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"><i data-lucide="users" class="w-4 h-4 text-amber-400"></i> Trainers</a>
+                <a href="pricing.html" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"><i data-lucide="tag" class="w-4 h-4 text-amber-400"></i> Pricing</a>
+                <a href="contact.html" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"><i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i> Contact</a>
+                <a href="pricing.html" class="mobile-link flex items-center justify-center gap-2 bg-amber-500 text-slate-950 font-bold px-4 py-3 rounded-xl text-sm mt-2">
+                    <i data-lucide="zap" class="w-4 h-4"></i> Join Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <div class="absolute inset-0 hero-grid-bg opacity-60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="absolute -top-32 -right-32 w-[36rem] h-[36rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] bg-emerald-500/5 rounded-full blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <div class="lg:col-span-7 reveal">
+                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black font-display leading-[1.05] tracking-tight text-white">
+                        TRAIN HARD.<br><span class="text-gradient-amber">LIVE STRONG.</span>
+                    </h1>
+                    <p class="mt-6 text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                        At JD Bumble Fitness Gym, we don't just build bodies — we build discipline, confidence, and community. Elite equipment, expert coaches, and a space built for real results.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a href="pricing.html" class="group inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-4 rounded-xl text-sm transition-all shadow-xl shadow-amber-500/25">
+                            <i data-lucide="rocket" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i> Start Your Journey
+                        </a>
+                    </div>
+                    <div class="mt-12 grid grid-cols-3 gap-6 max-w-lg">
+                        <div><p class="text-3xl sm:text-4xl font-black font-display text-white" data-count="2500">0</p><p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">Active Members</p></div>
+                        <div><p class="text-3xl sm:text-4xl font-black font-display text-white" data-count="10">0</p><p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">Years of Excellence</p></div>
+                        <div><p class="text-3xl sm:text-4xl font-black font-display text-white" data-count="18">0</p><p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">Expert Trainers</p></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative reveal">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute inset-0 bg-amber-500/20 blur-3xl rounded-full scale-90 animate-pulse-slow"></div>
+                        <div class="relative bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-500/25 rounded-3xl p-6 shadow-2xl glow-amber">
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <img src="jd-bumble-logo.jpg" alt="" class="w-9 h-9 rounded-lg object-cover">
+                                    <div><p class="text-sm font-bold text-white font-display">Today's Session</p><p class="text-[10px] text-amber-400 font-bold uppercase tracking-widest">Live Training</p></div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live</span>
+                            </div>
+                            <div class="my-5 flex items-center justify-center">
+                                <div class="w-32 h-32 rounded-2xl bg-amber-500/10 border-2 border-amber-400/30 flex items-center justify-center"><i data-lucide="dumbbell" class="w-16 h-16 text-amber-400"></i></div>
+                            </div>
+                            <p class="text-center text-xs text-slate-400 mt-1">Coach Alex · 6:00 AM – 7:00 AM</p>
+                            <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center">
+                                <div><p class="text-lg font-black font-display text-amber-400">45m</p><p class="text-[10px] text-slate-500 uppercase font-semibold">Duration</p></div>
+                                <div><p class="text-lg font-black font-display text-emerald-400">12/15</p><p class="text-[10px] text-slate-500 uppercase font-semibold">Spots</p></div>
+                                <div><p class="text-lg font-black font-display text-white">High</p><p class="text-[10px] text-slate-500 uppercase font-semibold">Intensity</p></div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 animate-float">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400"><i data-lucide="flame" class="w-5 h-5"></i></div>
+                            <div><p class="text-sm font-black font-display text-white">1.2M</p><p class="text-[10px] text-slate-500 uppercase font-semibold tracking-wider">Calories Burned</p></div>
+                        </div>
+                        <div class="absolute -top-5 -right-4 bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-2 animate-float">
+                            <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                            <div><p class="text-sm font-black font-display text-white">4.9/5</p><p class="text-[10px] text-slate-500 uppercase font-semibold tracking-wider">Member Rating</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#about-preview" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-500 hover:text-amber-400 transition-colors hidden md:flex flex-col items-center gap-1">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+        </a>
+    </section>
+
+
+    <!-- ABOUT PREVIEW -->
+    <section id="about-preview" class="relative py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 aspect-[4/3] flex items-center justify-center">
+                        <div class="absolute inset-0 hero-grid-bg opacity-40"></div>
+                        <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                        <div class="relative text-center px-8">
+                            <img src="jd-bumble-logo.jpg" alt="JD Bumble Fitness Gym" class="w-24 h-24 mx-auto rounded-3xl object-cover shadow-2xl shadow-amber-500/30 mb-6">
+                            <p class="text-2xl font-black font-display text-white">Built for Results</p>
+                            <p class="text-sm text-slate-400 mt-2 max-w-xs mx-auto">Premium equipment, elite coaching, and a community that pushes you further.</p>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-amber-500/30 rounded-2xl px-5 py-4 shadow-2xl glow-amber">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+                            <div><p class="text-lg font-black font-display text-white">10+ Years</p><p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Of Excellence</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold uppercase tracking-[0.2em] mb-5"><i data-lucide="info" class="w-3.5 h-3.5"></i> About Us</div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-display leading-tight text-white">More than a gym.<br><span class="text-gradient-amber">A lifestyle.</span></h2>
+                    <p class="mt-5 text-slate-400 leading-relaxed">We built JD Bumble Fitness Gym for people who are serious about change. Every corner of our facility is designed to remove friction between you and your goals — from smart biometric check-ins to coaching that actually cares.</p>
+                    <div class="mt-8 grid sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 hover:border-amber-500/30 transition-colors group">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-3 group-hover:scale-110 transition-transform"><i data-lucide="fingerprint" class="w-5 h-5"></i></div>
+                            <p class="font-bold text-white text-sm">Biometric Access</p>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Touch-free fingerprint entry. Log every visit automatically.</p>
+                        </div>
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 hover:border-amber-500/30 transition-colors group">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3 group-hover:scale-110 transition-transform"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                            <p class="font-bold text-white text-sm">Certified Coaches</p>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Nationally certified trainers who build programs around you.</p>
+                        </div>
+                    </div>
+                    <a href="about.html" class="inline-flex items-center gap-2 mt-6 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">Learn more about us <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINERS PREVIEW -->
+    <section class="relative py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold uppercase tracking-[0.2em] mb-5"><i data-lucide="users" class="w-3.5 h-3.5"></i> Meet the Team</div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-display leading-tight text-white">Coaches who <span class="text-gradient-amber">care</span>.</h2>
+                <p class="mt-4 text-slate-400">Every trainer at JD Bumble is certified, experienced, and genuinely invested in your progress.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto gap-6">
+                <div class="reveal group bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-amber-500/40 transition-all">
+                    <div class="relative h-56 bg-gradient-to-br from-amber-500/20 to-slate-950 flex items-center justify-center overflow-hidden">
+                        <img src="trainer.webp" alt="Alex Rivera" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6"><h3 class="text-lg font-black font-display text-white">Alex Rivera</h3><p class="mt-1 text-xs font-bold uppercase tracking-wider text-amber-400">Mobility</p></div>
+                </div>
+                <div class="reveal group bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-emerald-500/40 transition-all">
+                    <div class="relative h-56 bg-gradient-to-br from-emerald-500/20 to-slate-950 flex items-center justify-center overflow-hidden">
+                        <img src="trainer2.webp" alt="Elle Charles" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6"><h3 class="text-lg font-black font-display text-white">Elle Charles</h3><p class="mt-1 text-xs font-bold uppercase tracking-wider text-emerald-400">Endurance</p></div>
+                </div>
+            </div>
+            <div class="text-center mt-10 reveal"><a href="trainers.html" class="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">Meet all trainers <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+        </div>
+    </section>
+
+    <!-- PRICING PREVIEW -->
+    <section class="relative py-24 bg-slate-900/30 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold uppercase tracking-[0.2em] mb-5"><i data-lucide="tag" class="w-3.5 h-3.5"></i> Membership</div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-display leading-tight text-white">Pick your <span class="text-gradient-amber">plan</span>.</h2>
+                <p class="mt-4 text-slate-400">No hidden fees. Cancel anytime. Upgrade whenever you're ready for more.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch max-w-6xl mx-auto">
+                <div data-package-card class="package-card reveal bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col hover:border-slate-700 transition-all">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">Regular</p>
+                    <h3 class="text-2xl font-black font-display text-white mt-2">Solo</h3>
+                    <div class="mt-5 flex items-baseline gap-1"><span class="text-4xl font-black font-display text-white">₱850</span><span class="text-slate-500 text-sm font-semibold">/month</span></div>
+                    <a href="pricing.html" class="mt-auto block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all">Get Started</a>
+                </div>
+                <div data-package-card class="package-card reveal bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col hover:border-slate-700 transition-all">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Solo Senior</p>
+                    <h3 class="text-2xl font-black font-display text-white mt-2">Solo</h3>
+                    <div class="mt-5 flex items-baseline gap-1"><span class="text-4xl font-black font-display text-white">₱750</span><span class="text-slate-500 text-sm font-semibold">/month</span></div>
+                    <a href="pricing.html" class="mt-auto block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all">Get Started</a>
+                </div>
+                <div data-package-card class="package-card reveal bg-slate-900 border border-slate-800 rounded-3xl p-8 flex flex-col hover:border-slate-700 transition-all">
+                    
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Duo Promo</p>
+                    <h3 class="text-2xl font-black font-display text-white mt-2">Duo</h3>
+                    <div class="mt-5 flex items-baseline gap-1"><span class="text-5xl font-black font-display text-white">₱1,200</span><span class="text-slate-500 text-sm font-semibold">/month</span></div>
+                    <a href="pricing.html" class="mt-auto block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all">Get Started</a>
+                </div>
+                <div data-package-card class="package-card reveal bg-slate-900 border border-slate-800 rounded-3xl p-8 flex flex-col hover:border-slate-700 transition-all">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Trio Promo</p>
+                    <h3 class="text-2xl font-black font-display text-white mt-2">Trio</h3>
+                    <div class="mt-5 flex items-baseline gap-1"><span class="text-5xl font-black font-display text-white">₱1,500</span><span class="text-slate-500 text-sm font-semibold">/month</span></div>
+                    <a href="pricing.html" class="mt-auto block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all">Get Started</a>
+                </div>
+            </div>
+            <div class="text-center mt-10 reveal"><a href="pricing.html" class="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">Compare all plans <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="jd-bumble-logo.jpg" alt="JD Bumble Fitness Gym logo" class="w-11 h-11 rounded-xl object-cover shadow-lg shadow-amber-500/20">
+                        <div><h1 class="font-bold text-white text-base font-display tracking-wide">JD BUMBLE FITNESS GYM</h1><p class="text-[10px] text-amber-400 font-bold uppercase tracking-[0.2em]">Fitness Gym</p></div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">Building stronger bodies and stronger communities since 2023. Train hard. Live strong.</p>
+                    <div class="flex items-center gap-2 mt-5">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 hover:text-amber-400 flex items-center justify-center text-slate-400 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 hover:text-amber-400 flex items-center justify-center text-slate-400 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 hover:text-amber-400 flex items-center justify-center text-slate-400 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 hover:text-amber-400 flex items-center justify-center text-slate-400 transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div><h4 class="text-xs font-bold text-white uppercase tracking-[0.2em] mb-4">Explore</h4><ul class="space-y-2.5 text-sm"><li><a href="about.html" class="text-slate-400 hover:text-amber-400 transition-colors">About Us</a></li><li><a href="trainers.html" class="text-slate-400 hover:text-amber-400 transition-colors">Trainers</a></li><li><a href="pricing.html" class="text-slate-400 hover:text-amber-400 transition-colors">Pricing</a></li></ul></div>
+                <div><h4 class="text-xs font-bold text-white uppercase tracking-[0.2em] mb-4">Support</h4><ul class="space-y-2.5 text-sm"><li><a href="contact.html" class="text-slate-400 hover:text-amber-400 transition-colors">Contact</a></li><li><a href="#" class="text-slate-400 hover:text-amber-400 transition-colors">FAQ</a></li><li><a href="#" class="text-slate-400 hover:text-amber-400 transition-colors">Member Portal</a></li><li><a href="#" class="text-slate-400 hover:text-amber-400 transition-colors">Privacy Policy</a></li></ul></div>
+                <div><h4 class="text-xs font-bold text-white uppercase tracking-[0.2em] mb-4">Visit</h4><ul class="space-y-2.5 text-sm text-slate-400"><li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i> Zone 4, Impig (at the back of Criston Dormitel)<br><span class="text-xs">Sipocot, Philippines, 4408</span></li><li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-amber-500 shrink-0"></i> +1 (555) 274-8827</li><li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-amber-500 shrink-0"></i> jobalb031@gmail.com</li></ul></div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-slate-500">© <span id="year"></span> JD Bumble Fitness Gym. All rights reserved.</p>
+                <p class="text-xs text-slate-500 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Built with discipline in Sipocot</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-2xl shadow-amber-500/30 flex items-center justify-center transition-all opacity-0 translate-y-4 pointer-events-none"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script type="module" src="java.js"></script>
+</body>
+</html>

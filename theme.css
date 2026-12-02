@@ -1,0 +1,167 @@
+[data-theme="light"] body,
+[data-theme="light"] html {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+[data-theme="light"] .bg-slate-950,
+[data-theme="light"] .bg-slate-950\/80,
+[data-theme="light"] .bg-slate-950\/40 {
+    background-color: #f8fafc !important;
+}
+
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/95,
+[data-theme="light"] .bg-slate-900\/70,
+[data-theme="light"] .bg-slate-900\/60,
+[data-theme="light"] .bg-slate-900\/50,
+[data-theme="light"] .bg-slate-800\/95,
+[data-theme="light"] .bg-slate-800\/80,
+[data-theme="light"] .bg-slate-800\/70,
+[data-theme="light"] .bg-slate-800\/60,
+[data-theme="light"] .bg-slate-800\/40 {
+    background-color: #ffffff !important;
+}
+
+[data-theme="light"] .bg-slate-800 {
+    background-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .text-white {
+    color: #0f172a !important;
+}
+
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200,
+[data-theme="light"] .text-slate-300 {
+    color: #334155 !important;
+}
+
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-slate-500 {
+    color: #64748b !important;
+}
+
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-800\/80,
+[data-theme="light"] .border-slate-700 {
+    border-color: #94a3b8 !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+}
+
+body:not([data-theme="light"]) .border-slate-800,
+body:not([data-theme="light"]) .border-slate-800\/80,
+body:not([data-theme="light"]) .border-slate-700 {
+    border-color: #475569 !important;
+}
+
+body:not([data-theme="light"]) input,
+body:not([data-theme="light"]) select,
+body:not([data-theme="light"]) textarea {
+    border-color: #475569 !important;
+}
+
+#checkout-modal [class*="border-slate-"] {
+    border-width: 1px;
+}
+
+#checkout-modal select {
+    min-height: 46px;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.16);
+}
+
+#checkout-modal select:focus-visible,
+#checkout-modal button:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 2px;
+}
+
+[data-theme="light"] #checkout-modal .border-slate-800,
+[data-theme="light"] #checkout-modal .border-slate-700 {
+    border-color: #64748b !important;
+}
+
+[data-theme="light"] #checkout-modal .bg-slate-950 {
+    background-color: #f1f5f9 !important;
+}
+
+[data-theme="light"] #checkout-modal .text-slate-400,
+[data-theme="light"] #checkout-modal .text-slate-500 {
+    color: #475569 !important;
+}
+
+[data-theme="light"] #navbar {
+    background: rgba(248, 250, 252, 0.88);
+}
+
+[data-theme="light"] #navbar.navbar-scrolled {
+    background: rgba(248, 250, 252, 0.96);
+    border-bottom: 1px solid #d7deea;
+}
+
+[data-theme="light"] .hero-grid-bg {
+    opacity: 0.25;
+}
+
+[data-theme="light"] #sidebar {
+    background-color: rgba(15, 23, 42, 0.95) !important;
+    border-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+[data-theme="light"] #sidebar .bg-slate-950\/40 {
+    background-color: rgba(2, 6, 23, 0.4) !important;
+}
+
+[data-theme="light"] #sidebar .border-slate-800,
+[data-theme="light"] #sidebar .border-slate-800\/80 {
+    border-color: #1e293b !important;
+}
+
+[data-theme="light"] #sidebar .text-white {
+    color: #f8fafc !important;
+}
+
+[data-theme="light"] #sidebar .text-slate-100,
+[data-theme="light"] #sidebar .text-slate-200,
+[data-theme="light"] #sidebar .text-slate-300 {
+    color: #cbd5e1 !important;
+}
+
+[data-theme="light"] #sidebar .text-slate-400,
+[data-theme="light"] #sidebar .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #facc15;
+    cursor: pointer;
+    transition: 160ms ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: #eab308;
+}
+
+[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #a16207;
+    border-color: #d7deea;
+}
